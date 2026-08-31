@@ -310,16 +310,60 @@ const App = () => {
       });
 
       // Draw Player Bike (Endless Bike representation using custom vectors)
-      ctx.fillStyle = '#3b82f6'; // Blue Body
-      ctx.fillRect(vars.playerX - 10, canvas.height - 130, 20, 60);
+      const py = canvas.height - 100; // Center y-coordinate of bike
 
-      ctx.fillStyle = '#1e3a8a'; // Front Wheel
+      // 1. Draw handlebars
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.arc(vars.playerX, canvas.height - 150, 10, 0, Math.PI * 2);
+      ctx.moveTo(vars.playerX - 25, py - 20);
+      ctx.lineTo(vars.playerX + 25, py - 20);
+      ctx.stroke();
+
+      // Handlebar grips
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(vars.playerX - 28, py - 24, 6, 8);
+      ctx.fillRect(vars.playerX + 22, py - 24, 6, 8);
+
+      // 2. Wheels (Tires) - Black with white hubcaps
+      // Front Wheel
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py - 35, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py - 35, 4, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.beginPath(); // Rear Wheel
-      ctx.arc(vars.playerX, canvas.height - 65, 10, 0, Math.PI * 2);
+      // Rear Wheel
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py + 25, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py + 25, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Bike Chassis (Bright Neon Green body)
+      ctx.fillStyle = '#22c55e'; 
+      ctx.fillRect(vars.playerX - 6, py - 30, 12, 55);
+
+      // Seat (Saddle)
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(vars.playerX - 8, py, 16, 12);
+
+      // 4. Rider's Helmet (Bright Orange, centered)
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py - 10, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flashing taillight
+      ctx.fillStyle = (Date.now() % 500 < 250) ? '#ef4444' : '#7f1d1d';
+      ctx.beginPath();
+      ctx.arc(vars.playerX, py + 32, 5, 0, Math.PI * 2);
       ctx.fill();
 
       // UI HUD Updates
