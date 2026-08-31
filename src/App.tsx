@@ -187,7 +187,7 @@ const App = () => {
 
         // Bounding Box Collision
         const obsX = obs.lane * laneWidth + laneWidth / 2;
-        const playerY = canvas.height - 120;
+        const playerY = canvas.height - 180;
         
         // Horizontal distance for Risk Ride checks
         const distX = Math.abs(obsX - vars.playerX);
@@ -229,7 +229,7 @@ const App = () => {
       vars.coinsList.forEach(coin => {
         coin.y += vars.currentSpeed;
         const coinX = coin.lane * laneWidth + laneWidth / 2;
-        const playerY = canvas.height - 120;
+        const playerY = canvas.height - 180;
 
         if (Math.abs(coinX - vars.playerX) < 35 && Math.abs(coin.y - playerY) < 60) {
           coin.collected = true;
@@ -310,7 +310,7 @@ const App = () => {
       });
 
       // Draw Player Bike (Endless Bike representation using custom vectors)
-      const py = canvas.height - 100; // Center y-coordinate of bike
+      const py = canvas.height - 180; // Center y-coordinate of bike
 
       // 1. Draw handlebars
       ctx.strokeStyle = '#e2e8f0';
